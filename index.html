@@ -1,4 +1,6 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Latihan SAS Ganjil</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +66,33 @@ h2{font:800 22px/1.2 "Baloo 2",Nunito,sans-serif;margin:0 0 12px}
 .wrong ol{padding-left:22px;margin:0}
 .wrong .y{color:var(--bad)}.wrong .c{color:var(--em);font-weight:800}
 .note{color:var(--mut);font-size:14px;margin-top:14px}
-@media(max-width:600px){.subj{grid-template-columns:1fr}.res .row .go,.res .row .ghost{width:100%}}
+@media(max-width:600px){
+.subj{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.res .row .go,.res .row .ghost{width:100%}
+.top{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
+h1{font-size:26px;margin:0 0 2px}
+.top p{font-size:13px}
+main{padding-block:12px 32px}
+.panel{padding:14px}
+.opt{padding:10px}
+.opt b{font-size:18px}
+.lbl{margin:12px 0 6px}
+.go{padding:12px 18px;min-height:48px;margin-top:14px}
+.bar{margin-bottom:6px;font-size:15px}
+.prog{margin-bottom:10px;height:8px}
+.qcard{padding:14px;border-radius:16px}
+.tag{font-size:12px;margin-bottom:6px}
+.qtext{font-size:18px;margin:0 0 12px}
+.ans{font-size:16px;padding:8px 10px;margin-bottom:8px;min-height:46px;gap:10px}
+.ans .bub{width:28px;height:28px;font-size:14px}
+.fb{font-size:15px;min-height:0}
+.nav{margin-top:10px}
+.strip{gap:4px;margin-top:12px}
+.strip i{width:11px;height:11px}
+.note{margin-top:10px}
+.ghost{padding:8px 14px;min-height:44px;font-size:15px}
+.big{font-size:64px}
+}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
 
@@ -481,5 +509,3 @@ function result(){
 setup();
 }
 </script>
-
-</body></html>
