@@ -34,9 +34,9 @@ jobs:
           git clone --depth=1 --branch "$GITHUB_REF_NAME" \
             "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: '.'
           # One artifact per attempt, so a re-run doesn't find the failed attempt's artifact too
