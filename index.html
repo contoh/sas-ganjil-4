@@ -1540,7 +1540,8 @@ function genTahta(){
   return out;
 }
 // Jadwal SAS kelas IV: [nama, bank soal, hari ujian, ujian selesai (WIB), jumlah soal ujian]
-// Mapel hilang dari menu setelah ujiannya selesai. Buka dengan #semua di akhir alamat untuk melihat semua mapel.
+// Menu hanya menampilkan mapel di hari ujian berikutnya; mapel hilang setelah ujiannya selesai.
+// Buka dengan #semua di akhir alamat untuk melihat semua mapel.
 const SUBJ=[
 ["Akidah",AKIDAH,"Kamis 3 Des","2026-12-03T09:00",35],
 ["Fikih",FIKIH,"Kamis 3 Des","2026-12-03T10:30",35],
@@ -1561,7 +1562,7 @@ const BANK=Object.fromEntries(SUBJ.map(s=>[s[0],s[1]]));
 const EXAM=Object.fromEntries(SUBJ.map(s=>[s[0],s[4]]));
 const flat=(arr,s)=>arr.flatMap(([t,qs])=>qs.map(q=>({s,t,q:q[0],a:q[1],w:q.slice(2,5)})));
 const ALL=Object.fromEntries(SUBJ.filter(s=>s[0]!=="TAHTA").map(s=>[s[0],flat(s[1],s[0])]));
-const shown=()=>{const up=SUBJ.filter(s=>Date.now()<Date.parse(s[3]+":00+07:00"));return location.hash==="#semua"||!up.length?SUBJ:up};
+const shown=()=>{const up=SUBJ.filter(s=>Date.now()<Date.parse(s[3]+":00+07:00"));if(location.hash==="#semua"||!up.length)return SUBJ;const day=up[0][3].slice(0,10);return up.filter(s=>s[3].startsWith(day))};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const L="ABCD";
